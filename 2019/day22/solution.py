@@ -1,24 +1,12 @@
-import functools
-import itertools
-import math
-import re
-import sys
-from collections import Counter, defaultdict
-
 from helpers import *
 
-# regex example
-# pattern = re.compile('(\d+),(\d+) -> (\d+),(\d+)')
-# m = line_pattern.match(line)
-# x = int(m.group(1)) # 0 is the entire capture group
-
-
 def parse(input):
-    return input.split("\n")
+    return list(filter(lambda x: len(x), input.split("\n")))
 
 
-def part1(data, pos=None, size=10):
-    deck = list(range(size))
+def part1(data, pos=None, size=10, deck=None):
+    if deck is None:
+        deck = list(range(size))
     input = parse(data)
     for ins in input:
         if ins.startswith("deal with increment"):
@@ -43,31 +31,53 @@ def part1(data, pos=None, size=10):
             return i
 
 
-def part2(data, pos=2020, size=10):
+def part2(data, pos=2020, size=10, iter=1):
     input = parse(data)
-    ans = pos
+    total_intercept = 0
+    total_mult = 1
     for ins in reversed(input):
+        intercept = 0
+        mult = 1
+        # prev = pos
         if ins.startswith("deal with increment"):
             incr = int(ins.split(" ")[-1])
+            # pos = (pos * incr) % size
+            mult = incr
         elif ins.startswith("cut"):
             amt = int(ins.split(" ")[-1])
-            if amt > 0:
-                if pos >= size - amt:
-                    pos = pos - size - amt
-                else:
-                    pos += amt
+            if amt < 0:
+                intercept = -amt
             else:
-                amt = -amt
-                if pos > amt:
-                    pos -= amt
-                else:
-                    pos += (size - amt)
+                intercept = size - amt
+            # pos = (pos + amt) % size
         elif ins == "deal into new stack":
-            pos = size - pos - 1
+            intercept = size - 1
+            mult = -1
+            # pos = (pos * - 1 + size - 1) % size
         else:
             print(f"ERROR instruction {ins}")
+        total_intercept += (total_mult * intercept)
+        total_mult *= mult
+        total_intercept = total_intercept % size
+        total_mult = total_mult % size
+    initial_mult = total_mult
+    repeated_mult = pow(initial_mult, iter, size)
+    if initial_mult == 1:
+        repeated_intercept = total_intercept * iter
+    else:
+        repeated_intercept = (
+            total_intercept
+            * (repeated_mult - 1)
+            * pow(initial_mult - 1, -1, size)
+        )
 
-    return ans
+    total_mult = repeated_mult
+    total_intercept = repeated_intercept % size
+
+    return (
+        (pos - total_intercept)
+        * pow(total_mult, -1, size)
+    ) % size    # return (total_mult * pos + total_intercept) % (size)
 
 
 # check(part1, "example1.txt", [0, 3, 6, 9, 2, 5, 8, 1, 4, 7], size=10)
@@ -75,7 +85,5 @@ def part2(data, pos=2020, size=10):
 # check(part1, "example3.txt", [6, 3, 0, 7, 4, 1, 8, 5, 2, 9], size=10)
 # check(part1, "example4.txt", [9, 2, 5, 8, 1, 4, 7, 0, 3, 6], size=10)
 # check(part1, "example4.txt", 3, size=10, pos=8)
-# exec(part1, "input.txt", pos=2019, size=10007)
-
-check(part2, "input.txt", 2019, pos=6831, size=10007)
-# exec(part2, "input.txt", pos=2020, size=119315717514047)
+exec(part1, "input.txt", pos=2019, size=10007)
+exec(part2, "input.txt", pos=2020, size=119315717514047, iter=101741582076661)
