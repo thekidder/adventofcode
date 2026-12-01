@@ -1,10 +1,9 @@
-from collections import defaultdict, Counter
-
 import functools
 import itertools
 import math
 import re
 import sys
+from collections import Counter, defaultdict
 
 from helpers import *
 
@@ -15,7 +14,7 @@ from helpers import *
 
 
 def parse(input):
-    return input.split('\n')
+    return input.split("\n")
 
 
 def part1(data):
@@ -32,8 +31,8 @@ def part2(data):
     return ans
 
 
-check(part1, 'example.txt', 1)
-exec(part1, 'input.txt')
+check(part1, "example.txt", 1)
+exec(part1, "input.txt")
 
 # check(part2, 'example.txt', 1)
 # exec(part2, 'input.txt')
