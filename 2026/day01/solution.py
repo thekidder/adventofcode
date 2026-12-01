@@ -1,38 +1,24 @@
-import functools
 import itertools
 import math
-import re
-import sys
-from collections import Counter, defaultdict
 
-from .helpers import *
-
-# regex example
-# pattern = re.compile('(\d+),(\d+) -> (\d+),(\d+)')
-# m = line_pattern.match(line)
-# x = int(m.group(1)) # 0 is the entire capture group
+from helpers import *
 
 
 def parse(input):
-    return input.split("\n")
+    return list(map(int, input.strip().split("\n")))
 
 
-def part1(data):
+def solve(data, reverse=True):
     input = parse(data)
-    print(input)
-    ans = 0
+    input.sort()
+    freq = {k: len(list(i)) for k, i in itertools.groupby(input)}
+    top = sorted(freq.keys(), reverse=reverse, key=lambda x: freq[x])[:3]
+    ans = math.prod(top)
     return ans
 
 
-def part2(data):
-    input = parse(data)
-    print(input)
-    ans = 0
-    return ans
+check(solve, "example.txt", 186276)
+run(solve, "input.txt")
 
-
-check(part1, "example.txt", 1)
-run(part1, "input.txt")
-
-# check(part2, 'example.txt', 1)
-# exec(part2, 'input.txt')
+check(solve, "example.txt", 193050, reverse=False)
+run(solve, "input.txt", reverse=False)
