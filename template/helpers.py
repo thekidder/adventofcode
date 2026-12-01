@@ -4,6 +4,7 @@ import math
 import operator
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 
 def print_problem(fn, input):
@@ -29,7 +30,10 @@ def exec(fn, input, log=True, **kwargs):
         wrapper = functools.partial(fn, input, **kwargs)
     elif isinstance(input, str):
         if input.endswith(".txt"):
-            with open(input, "r") as f:
+            current_dir = Path(__file__).resolve().parent
+            input_path = current_dir / input
+
+            with open(input_path, "r") as f:
                 input_txt = f.read()
                 wrapper = functools.partial(fn, input_txt, **kwargs)
         else:

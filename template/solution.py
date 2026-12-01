@@ -5,7 +5,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-from helpers import *
+from .helpers import *
 
 # regex example
 # pattern = re.compile('(\d+),(\d+) -> (\d+),(\d+)')
