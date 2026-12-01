@@ -14,7 +14,7 @@ from helpers import *
 
 
 def parse(input):
-    return input.split("\n")
+    return input.strip().split("\n")
 
 
 def part1(data):
