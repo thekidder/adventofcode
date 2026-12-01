@@ -5,7 +5,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-from .helpers import *
+from helpers import *
 
 # regex example
 # pattern = re.compile('(\d+),(\d+) -> (\d+),(\d+)')
@@ -35,4 +35,4 @@ check(part1, "example.txt", 1)
 run(part1, "input.txt")
 
 # check(part2, 'example.txt', 1)
-# exec(part2, 'input.txt')
+# run(part2, 'input.txt')
