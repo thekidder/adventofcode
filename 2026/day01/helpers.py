@@ -17,14 +17,14 @@ def print_problem(fn, input):
 
 
 def check(fn, input, expected, **kwargs):
-    ans = exec(fn, input, **kwargs)
+    ans = run(fn, input, **kwargs)
     if ans != expected:
         print(f"‼️ {print_problem(fn, input)} expected {expected}; got {ans}")
         sys.exit(1)
     print(f"✅ {print_problem(fn, input)} got {ans}")
 
 
-def exec(fn, input, log=True, **kwargs):
+def run(fn, input, log=True, **kwargs):
     wrapper = None
     if isinstance(input, int):
         wrapper = functools.partial(fn, input, **kwargs)
