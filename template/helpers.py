@@ -17,7 +17,7 @@ def print_problem(fn, input):
 
 
 def check(fn, input, expected, **kwargs):
-    ans = run(fn, input, **kwargs)
+    ans = run(fn, input, log=False, **kwargs)
     if ans != expected:
         print(f"‼️ {print_problem(fn, input)} expected {expected}; got {ans}")
         sys.exit(1)

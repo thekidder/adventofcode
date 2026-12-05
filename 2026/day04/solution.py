@@ -5,47 +5,13 @@ def parse(input):
     return input.strip().split("\n")
 
 
-def check_all(barcode, instr):
-    stack = [instr]
-
-    while len(stack) > 0:
-        instr = stack.pop()
-
-        first_unknown = instr.find("?")
-        if first_unknown == -1:
-            if check_code(barcode, instr):
-                return True
-            else:
-                continue
-        colors = "roygbv"
-        for col in colors:
-            prefix = instr[:first_unknown] + col
-            prefix = prefix.ljust(len(instr), "?")
-            if not check_code(barcode, instr):
-                continue
-            stack.append(instr[:first_unknown] + col + instr[first_unknown + 1 :])
-    return False
-
-
-def check_code(barcode, instr):
-    repeat = len(barcode) // len(instr) + 1
-    test = instr * repeat
-    test = test[: len(barcode)]
-    for i, c in enumerate(test):
-        if barcode[i] == "?" or c == "?":
-            continue
-        if barcode[i] != c:
-            return False
-    return True
+def consistent(barcode, l):
+    groups = [barcode[i:i+l] for i in range(0, len(barcode), l)]
+    return not any(len({g[i] for g in groups if i < len(g)} - {"?"}) > 1 for i in range(l))
 
 
 def min_len(barcode):
-    instr = barcode[0]
-
-    while not check_all(barcode, instr):
-        instr += barcode[len(instr)]
-    return len(instr)
-    return 0
+    return next(i for i in range(1, len(barcode)+1) if consistent(barcode, i))
 
 
 def part1(data):
