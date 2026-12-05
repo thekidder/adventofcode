@@ -1,16 +1,4 @@
-import functools
-import itertools
-import math
-import re
-import sys
-from collections import Counter, defaultdict
-
 from helpers import *
-
-# regex example
-# pattern = re.compile('(\d+),(\d+) -> (\d+),(\d+)')
-# m = line_pattern.match(line)
-# x = int(m.group(1)) # 0 is the entire capture group
 
 
 def parse(input):
